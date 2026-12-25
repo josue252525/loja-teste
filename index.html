@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Loja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>🛍️ Minha Loja</h1>
+
+    <button onclick="abrirCarrinho()">
+      Carrinho (<span id="quantidadeCarrinho">0</span>)
+    </button>
+  </header>
+
+  <section class="inicio">
+    <h2>Bem-vindo à nossa loja</h2>
+    <p>Produtos selecionados para você.</p>
+  </section>
+
+  <main id="produtos" class="produtos"></main>
+
+  <div id="carrinho" class="carrinho">
+
+    <div class="carrinho-conteudo">
+
+      <button class="fechar" onclick="fecharCarrinho()">✕</button>
+
+      <h2>Seu carrinho</h2>
+
+      <div id="itensCarrinho"></div>
+
+      <h3>
+        Total: R$ <span id="totalCarrinho">0,00</span>
+      </h3>
+
+      <button class="finalizar" onclick="finalizarCompra()">
+        Finalizar compra
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
