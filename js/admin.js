@@ -230,7 +230,7 @@ $("salvarPix").onclick = async () => {
     $("avisoPix").textContent =
       "Erro inesperado: " + (erro.message || erro);
   }
-};$("login").hidden = true;
+}$("login").hidden = true;
 $("painel").hidden = false;
 
 carregarPix();
