@@ -1,0 +1,6 @@
+.git
+.wrangler
+node_modules
+wrangler.jsonc
+supabase
+README.md
