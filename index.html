@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loja Teste</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topo"><strong>Loja Teste</strong><a href="#sacola">Sacola (<span id="qtd">0</span>)</a></header>
+<img class="banner" src="/img/banner.svg" alt="Batom, perfume e flores em tons de rosa">
+<main>
+  <h1>Seu momento de se cuidar</h1>
+  <input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+  <nav id="categorias" class="chips"></nav>
+  <p id="aviso" role="status"></p>
+  <section id="vitrine" class="grade"></section>
+  <section id="sacola" class="caixa">
+    <h2>Sua sacola</h2><ul id="itens"></ul><p><strong id="total"></strong></p>
+    <input id="cliente" placeholder="Seu nome" aria-label="Seu nome">
+    <button id="enviar">Enviar pedido pelo WhatsApp</button>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/js/config.js"></script><script src="/js/loja.js"></script>
+</body></html>
