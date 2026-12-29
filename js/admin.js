@@ -136,3 +136,104 @@ $("salvar").onclick = async () => {
     aviso("Erro inesperado: " + (erro.message || erro));
   }
 };
+async function carregarPix() {
+  try {
+    const { data, error } = await banco
+      .from("configuracoes")
+      .select("chave_pix, nome_recebedor, qr_code_pix")
+      .eq("id", 1)
+      .single();
+
+    if (error) {
+      console.error("Erro ao carregar Pix:", error);
+      return;
+    }
+
+    $("chavePix").value = data.chave_pix || "";
+    $("nomeRecebedor").value = data.nome_recebedor || "";
+
+  } catch (erro) {
+    console.error("Erro ao carregar configuração Pix:", erro);
+  }
+}
+
+$("salvarPix").onclick = async () => {
+  try {
+    $("avisoPix").textContent = "Salvando configuração Pix...";
+
+    const chavePix = $("chavePix").value.trim();
+    const nomeRecebedor = $("nomeRecebedor").value.trim();
+    const qrCode = $("qrCodePix").files[0];
+
+    if (!chavePix) {
+      return $("avisoPix").textContent = "Digite a chave Pix.";
+    }
+
+    if (!nomeRecebedor) {
+      return $("avisoPix").textContent = "Digite o nome do recebedor.";
+    }
+
+    let qrCodeUrl = null;
+
+    if (qrCode) {
+      $("avisoPix").textContent = "Enviando QR Code...";
+
+      const extensao = qrCode.name.includes(".")
+        ? qrCode.name.split(".").pop().toLowerCase()
+        : "png";
+
+      const caminho = "pix/" + crypto.randomUUID() + "." + extensao;
+
+      const { error: uploadError } = await banco.storage
+        .from("fotos")
+        .upload(caminho, qrCode);
+
+      if (uploadError) {
+        console.error(uploadError);
+        return $("avisoPix").textContent =
+          "Erro ao enviar QR Code: " + uploadError.message;
+      }
+
+      qrCodeUrl = banco.storage
+        .from("fotos")
+        .getPublicUrl(caminho).data.publicUrl;
+    }
+
+    const dados = {
+      chave_pix: chavePix,
+      nome_recebedor: nomeRecebedor
+    };
+
+    if (qrCodeUrl) {
+      dados.qr_code_pix = qrCodeUrl;
+    }
+
+    dados.atualizado_em = new Date().toISOString();
+
+    const { error } = await banco
+      .from("configuracoes")
+      .update(dados)
+      .eq("id", 1);
+
+    if (error) {
+      console.error(error);
+      return $("avisoPix").textContent =
+        "Erro ao salvar Pix: " + error.message;
+    }
+
+    $("avisoPix").textContent = "Pix salvo com sucesso!";
+
+    $("qrCodePix").value = "";
+
+  } catch (erro) {
+    console.error(erro);
+    $("avisoPix").textContent =
+      "Erro inesperado: " + (erro.message || erro);
+  }
+};$("login").hidden = true;
+$("painel").hidden = false;
+
+carregarPix();
+
+aviso("");
+carregar();
