@@ -1,35 +1,158 @@
-<section id="painel" hidden>
+<!doctype html>
+<html lang="pt-BR">
 
-  <div class="caixa">
-    <h2>Pagamento por Pix</h2>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <input id="chavePix" type="text" placeholder="Chave Pix">
+  <title>Painel - Loja Teste</title>
 
-    <input id="nomeRecebedor" type="text" placeholder="Nome do recebedor">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
 
-    <label for="qrCodePix">QR Code Pix</label>
-    <input id="qrCodePix" type="file" accept="image/*">
+<body>
 
-    <button id="salvarPix">Salvar configuração Pix</button>
+  <main>
 
-    <p id="avisoPix" role="status"></p>
-  </div>
+    <h1>Painel da loja</h1>
 
-  <div class="caixa">
-    <h2>Novo produto</h2>
+    <p id="aviso" role="status"></p>
 
-    <input id="nome" placeholder="Nome">
-    <input id="preco" type="number" step="0.01" min="0" placeholder="Preço">
-    <input id="categoria" placeholder="Categoria">
-    <input id="foto" type="file" accept="image/*">
 
-    <button id="salvar">Salvar produto</button>
-  </div>
+    <!-- LOGIN -->
 
-  <h2>Produtos</h2>
-  <ul id="lista"></ul>
+    <section id="login" class="caixa">
 
-  <h2>Pedidos</h2>
-  <ul id="pedidos"></ul>
+      <h2>Entrar</h2>
 
-</section>
+      <input
+        id="email"
+        type="email"
+        placeholder="E-mail"
+      >
+
+      <input
+        id="senha"
+        type="password"
+        placeholder="Senha"
+      >
+
+      <button id="entrar">
+        Entrar
+      </button>
+
+    </section>
+
+
+    <!-- PAINEL -->
+
+    <section id="painel" hidden>
+
+
+      <!-- PAGAMENTO PIX -->
+
+      <div class="caixa">
+
+        <h2>Pagamento por Pix</h2>
+
+        <input
+          id="chavePix"
+          type="text"
+          placeholder="Chave Pix"
+        >
+
+        <input
+          id="nomeRecebedor"
+          type="text"
+          placeholder="Nome do recebedor"
+        >
+
+        <label for="qrCodePix">
+          QR Code Pix
+        </label>
+
+        <input
+          id="qrCodePix"
+          type="file"
+          accept="image/*"
+        >
+
+        <button id="salvarPix">
+          Salvar configuração Pix
+        </button>
+
+        <p id="avisoPix" role="status"></p>
+
+      </div>
+
+
+      <!-- NOVO PRODUTO -->
+
+      <div class="caixa">
+
+        <h2>Novo produto</h2>
+
+        <input
+          id="nome"
+          placeholder="Nome"
+        >
+
+        <input
+          id="preco"
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="Preço"
+        >
+
+        <input
+          id="categoria"
+          placeholder="Categoria"
+        >
+
+        <input
+          id="foto"
+          type="file"
+          accept="image/*"
+        >
+
+        <button id="salvar">
+          Salvar produto
+        </button>
+
+      </div>
+
+
+      <!-- PRODUTOS -->
+
+      <h2>Produtos</h2>
+
+      <ul id="lista"></ul>
+
+
+      <!-- PEDIDOS -->
+
+      <h2>Pedidos</h2>
+
+      <ul id="pedidos"></ul>
+
+    </section>
+
+  </main>
+
+
+  <!-- SUPABASE -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+  <!-- CONFIGURAÇÃO -->
+
+  <script src="/js/config.js"></script>
+
+  <!-- ADMIN -->
+
+  <script src="/js/admin.js"></script>
+
+</body>
+
+</html>
