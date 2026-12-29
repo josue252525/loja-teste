@@ -1,8 +1,7 @@
-// PREENCHA com os dados do seu projeto
 const CONFIG = {
-  SUPABASE_URL: "",   // Project URL
-  SUPABASE_KEY: "",   // chave "anon" ou "publishable". NUNCA a secret/service_role
-  WHATSAPP: ""        // 55 + DDD + número, só dígitos
+  SUPABASE_URL: "https://ffczdzymzwqhfznmsxmu.supabase.co",
+  SUPABASE_KEY: "sb_publishable_p5Ch5CmRRX2WVgekCTEVPA_Gc86d9jr",
+  WHATSAPP: "5598984109284"
 };
 const banco = CONFIG.SUPABASE_URL ? supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY) : null;
 const reais = v => Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
