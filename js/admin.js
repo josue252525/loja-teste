@@ -1,3 +1,5 @@
+console.log("ADMIN.JS CARREGOU");
+
 const aviso = t => $("aviso").textContent = t;
 
 
@@ -5,7 +7,6 @@ const aviso = t => $("aviso").textContent = t;
 
 async function carregar() {
   try {
-
     const p = await banco
       .from("produtos")
       .select("*")
@@ -32,11 +33,7 @@ async function carregar() {
     $("lista").replaceChildren();
     $("pedidos").replaceChildren();
 
-
-    /* PRODUTOS */
-
     (p.data || []).forEach(x => {
-
       const li = criar(
         "li",
         `${x.nome} - ${reais(x.preco)}${x.ativo ? "" : " (oculto)"}`,
@@ -48,12 +45,9 @@ async function carregar() {
         x.ativo ? "Ocultar" : "Mostrar",
         li
       ).onclick = async () => {
-
         const { error } = await banco
           .from("produtos")
-          .update({
-            ativo: !x.ativo
-          })
+          .update({ ativo: !x.ativo })
           .eq("id", x.id);
 
         if (error) {
@@ -61,28 +55,17 @@ async function carregar() {
         } else {
           carregar();
         }
-
       };
-
     });
 
-
-    /* PEDIDOS */
-
     (v.data || []).forEach(x => {
-
-      const li = criar(
-        "li",
-        "",
-        $("pedidos")
-      );
+      const li = criar("li", "", $("pedidos"));
 
       const pagamento =
         x.status_pagamento || "aguardando";
 
       const status =
         x.status_pedido || "aguardando";
-
 
       criar(
         "strong",
@@ -118,106 +101,79 @@ async function carregar() {
         li
       );
 
-
-      /* CONFIRMAR PAGAMENTO */
-
       if (pagamento !== "confirmado") {
-
         criar(
           "button",
           "✅ Confirmar pagamento",
           li
         ).onclick = async () => {
-
           await atualizarStatus(
             x.id,
             "preparando",
             "confirmado"
           );
-
         };
-
       } else {
-
-        /* PREPARANDO */
 
         criar(
           "button",
           "📦 Preparando",
           li
         ).onclick = async () => {
-
           await atualizarStatus(
             x.id,
             "preparando",
             "confirmado"
           );
-
         };
-
-
-        /* PRONTO */
 
         criar(
           "button",
           "📦 Pronto",
           li
         ).onclick = async () => {
-
           await atualizarStatus(
             x.id,
             "pronto",
             "confirmado"
           );
-
         };
-
-
-        /* ENVIADO */
 
         criar(
           "button",
           "🚚 Enviado",
           li
         ).onclick = async () => {
-
           await atualizarStatus(
             x.id,
             "enviado",
             "confirmado"
           );
-
         };
-
       }
 
       criar("hr", "", li);
-
     });
 
   } catch (erro) {
-
     console.error(erro);
 
     aviso(
       erro.message ||
       "Erro ao carregar o painel."
     );
-
   }
 }
 
 
-/* ATUALIZAR STATUS DO PEDIDO */
+/* ATUALIZAR STATUS */
 
 async function atualizarStatus(
   id,
   statusPedido,
   statusPagamento
 ) {
-
   try {
-
     aviso("Atualizando pedido...");
 
     const dados = {
@@ -244,28 +200,23 @@ async function atualizarStatus(
 
     aviso("Pedido atualizado!");
 
-    carregar();
+    await carregar();
 
   } catch (erro) {
-
     console.error(erro);
 
     aviso(
       "Erro: " +
       (erro.message || erro)
     );
-
   }
-
 }
 
 
 /* CARREGAR PIX */
 
 async function carregarPix() {
-
   try {
-
     const { data, error } = await banco
       .from("configuracoes")
       .select(
@@ -289,30 +240,28 @@ async function carregarPix() {
       data.nome_recebedor || "";
 
   } catch (erro) {
-
     console.error(
       "Erro ao carregar configuração Pix:",
       erro
     );
-
   }
-
 }
 
 
 /* LOGIN */
 
 $("entrar").onclick = async () => {
-
   try {
+
+    aviso("Entrando...");
+
+    console.log("BOTÃO ENTRAR CLICADO");
 
     if (!banco) {
       return aviso(
         "Configure o Supabase em js/config.js"
       );
     }
-
-    aviso("Entrando...");
 
     const email =
       $("email").value.trim();
@@ -326,6 +275,8 @@ $("entrar").onclick = async () => {
       );
     }
 
+    console.log("TENTANDO LOGIN:", email);
+
     const { error } =
       await banco.auth.signInWithPassword({
         email,
@@ -333,15 +284,18 @@ $("entrar").onclick = async () => {
       });
 
     if (error) {
-
-      console.error(error);
+      console.error(
+        "ERRO LOGIN:",
+        error
+      );
 
       return aviso(
         "Erro no login: " +
         error.message
       );
-
     }
+
+    console.log("LOGIN OK");
 
     $("login").hidden = true;
     $("painel").hidden = false;
@@ -353,22 +307,22 @@ $("entrar").onclick = async () => {
 
   } catch (erro) {
 
-    console.error(erro);
+    console.error(
+      "ERRO GERAL:",
+      erro
+    );
 
     aviso(
       "Erro no login: " +
       (erro.message || erro)
     );
-
   }
-
 };
 
 
 /* SALVAR PRODUTO */
 
 $("salvar").onclick = async () => {
-
   try {
 
     aviso("Salvando produto...");
@@ -420,17 +374,10 @@ $("salvar").onclick = async () => {
           .upload(caminho, foto);
 
       if (uploadError) {
-
-        console.error(
-          "Erro no upload:",
-          uploadError
-        );
-
         return aviso(
           "Erro ao enviar imagem: " +
           uploadError.message
         );
-
       }
 
       imagem =
@@ -438,14 +385,13 @@ $("salvar").onclick = async () => {
           .from("fotos")
           .getPublicUrl(caminho)
           .data.publicUrl;
-
     }
 
     aviso(
       "Salvando produto no banco..."
     );
 
-    const { data, error } =
+    const { error } =
       await banco
         .from("produtos")
         .insert({
@@ -453,28 +399,14 @@ $("salvar").onclick = async () => {
           preco,
           imagem,
           categoria
-        })
-        .select()
-        .single();
+        });
 
     if (error) {
-
-      console.error(
-        "Erro ao salvar produto:",
-        error
-      );
-
       return aviso(
         "Erro ao salvar produto: " +
         error.message
       );
-
     }
-
-    console.log(
-      "Produto salvo:",
-      data
-    );
 
     aviso(
       "Produto salvo com sucesso!"
@@ -485,29 +417,23 @@ $("salvar").onclick = async () => {
     $("categoria").value = "";
     $("foto").value = "";
 
-    carregar();
+    await carregar();
 
   } catch (erro) {
 
-    console.error(
-      "Erro inesperado:",
-      erro
-    );
+    console.error(erro);
 
     aviso(
       "Erro inesperado: " +
       (erro.message || erro)
     );
-
   }
-
 };
 
 
-/* SALVAR CONFIGURAÇÃO PIX */
+/* SALVAR PIX */
 
 $("salvarPix").onclick = async () => {
-
   try {
 
     $("avisoPix").textContent =
@@ -523,17 +449,13 @@ $("salvarPix").onclick = async () => {
       $("qrCodePix").files[0];
 
     if (!chavePix) {
-
       return $("avisoPix").textContent =
         "Digite a chave Pix.";
-
     }
 
     if (!nomeRecebedor) {
-
       return $("avisoPix").textContent =
         "Digite o nome do recebedor.";
-
     }
 
     let qrCodeUrl = null;
@@ -560,15 +482,9 @@ $("salvarPix").onclick = async () => {
           .upload(caminho, qrCode);
 
       if (uploadError) {
-
-        console.error(
-          uploadError
-        );
-
         return $("avisoPix").textContent =
           "Erro ao enviar QR Code: " +
           uploadError.message;
-
       }
 
       qrCodeUrl =
@@ -576,26 +492,18 @@ $("salvarPix").onclick = async () => {
           .from("fotos")
           .getPublicUrl(caminho)
           .data.publicUrl;
-
     }
 
     const dados = {
-
       chave_pix: chavePix,
-
-      nome_recebedor:
-        nomeRecebedor,
-
+      nome_recebedor: nomeRecebedor,
       atualizado_em:
         new Date().toISOString()
-
     };
 
     if (qrCodeUrl) {
-
       dados.qr_code_pix =
         qrCodeUrl;
-
     }
 
     const { error } =
@@ -605,13 +513,9 @@ $("salvarPix").onclick = async () => {
         .eq("id", 1);
 
     if (error) {
-
-      console.error(error);
-
       return $("avisoPix").textContent =
         "Erro ao salvar Pix: " +
         error.message;
-
     }
 
     $("avisoPix").textContent =
@@ -626,7 +530,5 @@ $("salvarPix").onclick = async () => {
     $("avisoPix").textContent =
       "Erro inesperado: " +
       (erro.message || erro);
-
   }
-
 };
